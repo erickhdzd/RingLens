@@ -1,139 +1,95 @@
 # RingLens
 
-Calibrated risk scoring of Monero transactions over a transaction graph that nobody can see.
+**Uncertainty-weighted graph learning for simulated illicit-transaction ranking under Monero-like ring signatures.**
 
-In Monero every input names a ring of 16 candidate outputs, and exactly one of them is really spent,
-so the transaction graph is a latent variable. RingLens learns a posterior over the members of every
-ring without any known true spend, propagates evidence over the expected graph, and returns a
-calibrated risk score for a human analyst. It is decision support, not a finding of wrongdoing.
+Monero ring signatures hide which candidate output is actually spent. RingLens represents candidate relations as weighted edges and learns a transaction risk ranking. Its spend-likelihood objective does not use true-member labels; its risk head is supervised using **simulated** transaction labels. The method is a research prototype, not an operational AML classifier, an attribution tool or a demonstrated privacy break.
 
-The study has two inseparable parts, and reproducing it means running both:
+## Study design
 
-| Part | Data | What it establishes |
+| Component | Data and protocol | Evidence and scope |
 |---|---|---|
-| Controlled study | 15 pairs of independent simulated chains, simulator profile `real` | detection on economies the model never saw, ablations, placebo control, protocol eras, adaptive adversary, calibration, security tests |
-| Real-chain evaluation | Five fixed segments of the Monero main chain: heights 3,400,000 to 3,402,159, 3,500,000 to 3,502,159, 3,600,000 to 3,602,159, 3,700,000 to 3,702,159, 3,824,520 to 3,826,679 (2,160 blocks, 85,253 transactions), published at [https://doi.org/10.5281/zenodo.25367250](https://doi.org/10.5281/zenodo.25367250) | the simulator matches the main chain on every feature the models use; the models are scored on real rings |
+| Confirmatory simulation (primary) | G0 and G1; 20 paired train/test economies per generator, replicate IDs 1000–1019; nine methods | Tests whether learned candidate-edge weighting improves transfer average precision (AP) on independent simulated economies. G0 and G1 share seed identifiers and are not 40 independent draws from one population. |
+| Mainnet structural audit | Five 2,160-block Monero windows (10,800 blocks, 398,414 transactions, 883,797 rings) | Quantifies marginal and structural discrepancies between real and simulated data; does not establish real AML accuracy, spend recovery or calibrated risk. |
+| External Stagenet spend analysis | Published wallet dataset, 248,723 11-member rings; 170,986 internally corroborated labels, 41,475 in the chronological test partition | Exploratory partial-feature tests under domain shift; not the full RingLens graph classifier. Label-free source transfer and target-adapted estimators do not beat uniform prediction in mean NLL. |
+| Documentary audit | 19 on-chain candidates from one historical incident | Establishes existence of the documented transactions only, not illicit attribution or performance. |
+| Historical experiments | 15-replicate `real` and `paper` profiles, plus smoke and developmental controls | Exploratory method selection and engineering history; retained separately from the primary confirmation. |
 
-The simulator profile `real` was fitted to that segment: five years of older outputs as decoy
-candidates, the main chain's share of 1-, 2- and 3+-input transactions, and the exclusion of the three
-activity features that a scaled-down economy cannot reproduce. The real segment is therefore a required
-input of the study, not an optional extra.
+G0 is the reference generator. G1 adds a seven-day pre-observation economy, retains referenced pre-window outputs and rejects invalid fallback decoys. It is a sensitivity variant, not independent external validation. Both still have structural discrepancies relative to mainnet.
 
-What the real chain is used for, precisely: it calibrates the simulator, the ring posterior is adapted
-to its rings without labels, and every model scores it. The risk models themselves are trained on
-simulated chains, because no labeled set of illicit Monero transactions exists.
+## Main findings
+
+| Generator | RingLens (`graph_only`) mean transfer AP | HGB mean transfer AP | Paired mean AP gain |
+|---|---:|---:|---:|
+| G0 | 0.2778 | 0.2377 | +0.0401 |
+| G1 | 0.2563 | 0.2121 | +0.0442 |
+
+All eight prespecified contrasts against HGB, uniform GNN, uniform-with-consistency and rotated weights were positive (Holm-adjusted p ≤ 0.000615; 151/160 pairwise wins). All 360 recorded block-prefix checks passed; the maximum absolute logit difference was 3.815 × 10⁻⁶. The candidate weights nevertheless have worse spend NLL than uniform in both generators. They are useful relational weights in this simulation, **not verified or calibrated true-spend probabilities**.
+
+The confirmatory architecture is graph-only. The historical Transformer, RAG/case-memory, retrospective and other stress-test implementations remain available for engineering and exploratory reproduction; they are not evidence that the full hybrid architecture delivers the confirmatory improvement.
+
+## Mainnet data
+
+The five fixed windows are deposited separately at [10.5281/zenodo.25367250](https://doi.org/10.5281/zenodo.25367250).
+
+| First height | Last height (inclusive) | Transactions |
+|---:|---:|---:|
+| 3,400,000 | 3,402,159 | 81,813 |
+| 3,500,000 | 3,502,159 | 81,148 |
+| 3,600,000 | 3,602,159 | 75,912 |
+| 3,700,000 | 3,702,159 | 74,288 |
+| 3,824,520 | 3,826,679 | 85,253 |
+| **Total** | | **398,414** |
+
+The last window is the historical calibration/reference segment (`[real]` in `config.toml`); the other four contribute to structural reevaluation. They are not an untouched confirmatory mainnet test set. The NPZ files do not include AML ground truth or verified actual-spend labels. The separate software release DOI, when available, should be cited in addition to the data DOI.
 
 ## Reproduce
 
-Step-by-step instructions, expected runtimes and the claim that every table supports are in
-[REPRODUCIBILITY.md](REPRODUCIBILITY.md). In short, on Linux with an NVIDIA GPU:
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for setup, interpretation, complete commands and data provenance. The primary analysis can be reproduced from saved results without downloading raw data or training models.
+
+From the repository root on Linux, after installing PyTorch appropriate to your hardware and then `requirements.txt`:
 
 ```bash
-python -m pip install -r requirements.txt     # exact versions of the study
-python run.py test                            # 39 tests
-# download the real segment from https://doi.org/10.5281/zenodo.25211820 into cache/
-python run.py all                             # about 13 h: every table and figure
+python -m pip check
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -W error -m pytest -q
+sha256sum -c SOURCE_RESULTS_SHA256SUMS.txt
+python -W error run.py confirmatory-summary
 ```
 
-`python run.py all` refuses to start unless the real segment is in `cache/` and matches its published
-SHA-256. It then runs the controlled study, evaluates on the real segment and writes every table and
-figure.
+The last command regenerates the eight primary comparisons from the stored JSONL; it does not train. It rewrites the summary file, so use a working copy if preserving the release hashes is important.
 
-## Method
+For a **new** simulation reproduction, in a separate working copy with empty confirmatory result stores:
 
-1. **Ring posterior without labels.** A scorer learns the log likelihood ratio between the real-spend
-   law and the public decoy-selection law (the gamma picker of the reference wallet), from observed
-   rings and synthetic decoys drawn with that algorithm. No true spend is used.
-2. **Consistency.** Posteriors are projected onto "an output is spent once". In the online mode a ring
-   only yields to earlier rings, so a score never depends on later blocks; the retrospective mode lifts
-   that restriction and is reported separately.
-3. **Graph network** over the expected, posterior-weighted graph. A small Transformer over the
-   chain-ordered stream is part of the code and is evaluated as an ablation; it does not improve
-   detection.
-4. **Calibrated risk score**: temperature scaling and a conformal 1 % false-positive budget, with a
-   likelihood ratio next to every probability so that no base rate is hidden.
-5. **Case memory** of confirmed cases, with reports checked mechanically against their evidence and
-   hardened against prompt injection and memory poisoning.
-
-## Layout
-
-```
-RingLens/
-  run.py                   command line (also the file to run from PyCharm)
-  config.toml              the single configuration: the reference segment ([real]) and the profiles real (the study,
-                           the default), paper (base simulator) and smoke
-  requirements.txt         exact package versions of the study, PyTorch included
-  requirements-lock.txt    the complete environment of the study, every package pinned
-  requirements-dev.txt     type stubs for the IDE (not needed to run anything)
-  pyproject.toml           package metadata and minimum versions
-  ringlens/
-    sim.py                 Monero-like economy and the wallet2 decoy-selection algorithm
-    data.py                features, candidate graph, classical spend inference, monerod adapter
-    model.py               RingLens and every neural baseline (one class, switches)
-    engine.py              training, calibration, evaluation protocol, experiments, real-chain run
-    stats.py               metrics, calibration, conformal thresholds, paired tests, power
-    rag.py                 case memory, typology cards, grounded reports and their verifier
-    security.py            perturbations for differential, metamorphic and adversarial tests
-    report.py              tables (md, tex, csv) and figures (png, pdf)
-  tests/test_ringlens.py   the test suite
-  data/                    templates for ground-truth files of real-chain runs
-  ringlens.dic             technical terms for the spell checker
+```bash
+python -W error run.py all --profile confirmatory_pilot_g0
+python -W error run.py all --profile confirmatory_pilot_g1
+python -W error run.py all --profile confirmatory_g0
+python -W error run.py all --profile confirmatory_g1
+python -W error run.py confirmatory-summary
 ```
 
-Everything the project writes goes to `results/`, `tables/`, `figures/` and `cache/` in the project
-root. Paths are resolved from the location of the source files, so the working directory does not
-matter and the commands are the same on Linux, Windows and macOS.
+The existing result stores are complete; rerunning the same profile in the release directory is not an independent repetition. Pilot and confirmatory profiles do not need the mainnet NPZ files. Full training is optional for verification of the archived statistics, and requires substantially more compute than the summary command.
+
+To reproduce the structural audit, download all five NPZ files and accompanying JSON manifests into `cache/`:
+
+```bash
+sha256sum -c MAINNET_NPZ_SHA256SUMS.txt
+python -W error run.py external --generator g0 --seeds 40
+python -W error run.py external --generator g1 --seeds 40
+```
+
+Do not use the default `python run.py all` as the primary paper reproduction: it runs the historical `real` profile, not the frozen confirmation. It can overwrite legacy tables and figures and generate individual mainnet scores.
+
+## Repository layout
+
+- `run.py`, `config.toml`: CLI and experiment configurations.
+- `ringlens/`: simulator, data/graph construction, models, experiment engine, statistics, historical case memory, security checks and reporting.
+- `tests/`: software, numerical, statistical and security tests; warnings treated as errors.
+- `requirements.txt`, `pyproject.toml`, `ENVIRONMENT_pip_freeze.txt`: dependency constraints and recorded environment. PyTorch must be installed separately when using the requirements file.
+- `results/`: historical and confirmatory JSONL, run manifests, primary comparison results and aggregate external audits.
+- `tables/`, `figures/`: preserved historical outputs (not the reduced confirmatory manuscript figures).
+- `cache/chain_*_2160.json`: snapshot metadata; large NPZ files are separate.
+- `SOURCE_RESULTS_SHA256SUMS.txt`, `MAINNET_NPZ_SHA256SUMS.txt`: integrity manifests.
 
 ## Responsible use
 
-RingLens reads only public chain data, never interprets or stores the content of `tx_extra`, and does
-not link transactions to people. Per-transaction scores of real transactions
-(`results/chain_scores.csv`) are for the analyst only and must not be published; report aggregate
-statistics.
-
-### Scientific audit revision
-Historical results and figures are retained unchanged. New graph ablations are available in the `confirmatory` profile (replicates 100–119). Run `python run.py all --profile confirmatory --only main` only after freezing the protocol. It writes a separate JSONL; automatic legacy reporting is disabled for this profile. Do not interpret adapted target-segment scores as online or calibrated real-world probabilities. The independent encoder variant separates risk gradients from the spend encoder, but is jointly optimized, not a pretrained frozen estimator. The oracle uses supervised spend labels in training, not true test edges. The historical known-spend experiment is retrospective side information, not a causal deployment test.
-
-Audit revision: online weights are not guaranteed calibrated probabilities or hard spend-capacity assignments. Known-spend side information is retrospective only. The confirmatory profile is a draft, not approved for execution; see REPRODUCIBILITY.md.
-
-### Graph controls and structural audit (revision 6–11)
-
-The confirmatory profile now includes `graph_frozen` (independent spend encoder and scorer pretrained on training rings only, then frozen including dropout), `graph_map` (soft classical age-density MAP weights estimated from known training spends only), and `graph_truth` (privileged one-hot true graph at both training and inference; rejects missing ground truth). `graph_oracle` remains supervised scorer training, not the true graph. Frozen pretraining uses the configured epoch budget in addition to risk training; elapsed training time includes both. Frozen models cannot be adapted by `adapt_posterior`. The context rarity counts used by the spend objective now use training rings only. Causality is block-close, conditional on fixed fitted parameters, not transaction-arrival causality or an online retraining claim. The graph controls have prefix tests. Capacity residuals are recorded for the estimated posterior, not necessarily the permuted message weights. These are diagnostics, not a hard projection.
-
-Structural fidelity compares observable candidate reuse, distinct internal in/out degree, external candidate fraction, two-hop path counts (not unique ancestors), and internal edge multiplicity. It is descriptive and sensitive to window duration and volume. A three-day pilot (seed 1200, reference segment 3824520+2160) yielded PSI 0.0021, 0.0684, 0.1899, 0.3242, 0.0485, 0.2056 respectively. The reference is not independent; the simulator remains structurally imperfect. Historical results are unchanged and were produced with earlier code. Do not mix them with confirmatory results. No confirmatory training was executed. The complete causal audit and independent validation remain open.
-
-### External structural validation
-
-With the five verified Monero segments in `cache/`, run `python run.py external`.
-This CPU-only distribution audit does not train models or overwrite legacy
-results. See REPRODUCIBILITY.md for the protocol and limitations.
-
-G1 exploratory structural validation: `python run.py external --generator g1 --seeds 1`. See REPRODUCIBILITY.md for limitations and the 40-replicate protocol. G0 remains the default.
-
-### External validation pilot
-Install the dependencies from `requirements.txt` (which includes `ijson`). Keep the original Stagenet JSON at
-`cache/external/stagenet/extracted/dataset.json`. `python run.py stagenet` checks its hash,
-joins wallet output keys to input key images for evaluation only, excludes unverifiable labels,
-and evaluates age-only baselines with block-disjoint chronological partitions. This is not a
-full RingLens neural evaluation. `python run.py documentary --url http://127.0.0.1:18081`
-checks existence of historical documentary candidates; it does not establish criminal attribution.
-
-### Extended external evaluation
-
-`python run.py stagenet-extended --seeds 5` runs the exploratory partial-feature
-stage 12B (supervised MLP/HGB, label-free simulated G0/G1 transfer, temporal
-coverage and clustered NLL intervals), preserving historical outputs.
-`python run.py documentary-summary` generates an aggregate stage 12C
-documentary audit from the existing on-chain inventory. Neither experiment
-constitutes full external RingLens or AML validation. See REPRODUCIBILITY.md.
-
-### Exploratory Stagenet relational controls
-
-`python -W error run.py stagenet-relational` writes `results/external/stagenet_relational.json` without overwriting earlier results. Uses all public rings for unlabeled training and consistency, verified labels only for supervised age-position baseline and evaluation. Target EM and age-only RingScorer use a fixed synthetic G1 decoy reference (new seed 1700), not a verified Stagenet decoy law. Online consistency excludes same-block and future rings; retrospective consistency is transductive. Neither is a hard single-spend guarantee. This is not the full graph AML classifier. The inspected test split remains exploratory.
-
-### Reduced AML confirmation
-
-Use the new `confirmatory_pilot_g0` and `confirmatory_pilot_g1` profiles for
-technical feasibility only. The frozen statistical protocol, full campaign commands
-and interpretation limits are in REPRODUCIBILITY.md. The old profiles remain for
-historical reproduction. No further Stagenet tuning is planned.
+No real AML risk probabilities, verified illicit identities, individual mainnet scores, operational detection rates or deanonymization guarantees are established. Real-chain score files and raw wallet exports should not be distributed with the software artifact. External dataset use is subject to original provider terms. Historical results and manifests are preserved as generated, including their original data DOI when recorded before the five-window deposit.

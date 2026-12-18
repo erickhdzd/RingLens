@@ -1,5 +1,5 @@
 # RingLens - the single canonical configuration.
-# Run with:  python run.py all                      (the study: profile real, GPU recommended)
+# Run with:  python run.py all                      (historical study: profile real, GPU recommended)
 #            python run.py smoke                    (minutes, CPU is enough)
 # Every path used by the project is relative to the project root.
 
@@ -51,7 +51,7 @@ run = ["main", "era", "delta", "adversary", "shift", "novel", "security", "dynam
 start = 3824520        # the reference segment of the study: heights 3,824,520 to 3,826,679
 blocks = 2160          # about three days, 85,253 transactions
 sha256 = "3c30c7db61c53b3edaa18ca63fae6ad5d65b015d66046803d256c651a5369b96"   # SHA-256 of cache/chain_3824520_2160.npz
-doi = "10.5281/zenodo.25211820"   # where the segment is published
+doi = "10.5281/zenodo.25367250"   # five-window mainnet dataset (software DOI is separate)
 sim_seeds = 5          # models are trained on this many independent simulated chains; their scores are averaged
 models = ["hgb", "graph_only", "ringlens", "ringlens_retro"]
 bootstrap = 2000       # resamples for the confidence intervals on the real ground truth
@@ -65,7 +65,7 @@ experiments = { seeds = 2, eras = [0, 16], deltas = [0.0], adversary = [2], prev
 [profiles.paper]
 experiments = { seeds = 15 }
 
-[profiles.real]        # the study: the simulator fitted to the reference segment of the real chain
+[profiles.real]        # historical exploratory study: the simulator fitted to the reference segment of the real chain
 sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true }
 real = { required = true }
 # history_days: five years of older outputs as decoy candidates, as on the main chain
@@ -76,7 +76,7 @@ real = { required = true }
 #                not transfer; table C1 still reports them
 # required:     python run.py all checks the reference segment before it starts and ends with its evaluation
 
-[profiles.confirmatory]
+[profiles.confirmatory] # developmental profile; not the completed frozen campaigns
 sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true }
 experiments = { seeds = 20, seed_offset = 100, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_age", "graph_nosink", "graph_attention", "graph_independent", "graph_frozen", "graph_map", "graph_truth", "graph_permuted", "graph_retro", "graph_oracle", "transformer_only"] }
 

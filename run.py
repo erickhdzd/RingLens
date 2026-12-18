@@ -2,10 +2,14 @@
 
     python run.py info                      environment check
     python run.py test                      unit, differential, statistical and security tests
-    python run.py all                       the study (profile real): checks the real reference segment,
+    python run.py all                       historical study (profile real): checks the real reference segment,
                                             runs 15 seeds of every experiment, evaluates on the real segment,
                                             writes every table and figure
-    python run.py report                    rebuild tables and figures from the stored results
+    python run.py report                    rebuild historical tables and figures from stored results
+    python run.py all --profile confirmatory_g0  frozen G0 simulation campaign (20 replicates)
+    python run.py all --profile confirmatory_g1  frozen G1 simulation campaign (20 replicates)
+    python run.py confirmatory-summary      recompute the primary paired AP analysis without training
+    python run.py external --generator g0 --seeds 40  five-window structural audit
     python run.py chain                     evaluation on the real reference segment alone
     python run.py smoke                     the whole study in miniature (minutes, CPU is enough)
     python run.py all --profile paper       the same study with the base simulator (optional comparison)
@@ -15,9 +19,9 @@
     python run.py locate --labels data/labels.csv   block heights of labeled transactions (to choose --start)
     python run.py explain --seed 0          print grounded analyst reports for a few alerts
 
-The real reference segment ([real] start, blocks, sha256 and doi in config.toml) must be in cache/ before
-``all`` or ``chain`` starts: download it from https://doi.org/10.5281/zenodo.25211820 (REPRODUCIBILITY.md,
-section 4).  Every output is written under the project
+The historical real reference segment ([real] start, blocks, sha256 and doi in config.toml) must be in cache/
+for the default real-profile ``all`` or ``chain`` without a node (not for the confirmatory simulations): download it from https://doi.org/10.5281/zenodo.25367250 (REPRODUCIBILITY.md,
+section 5).  Every output is written under the project
 root: results/, tables/, figures/ (and cache/).
 """
 from __future__ import annotations
@@ -58,7 +62,7 @@ def check_segment(cache: Path, start: int, blocks: int, expected: str, doi: str 
     where = f"https://doi.org/{doi}" if doi else "the published record"
     if not path.exists():
         return (f"the real segment {path.name} is not in cache/.\n"
-                f"  Reviewers: download it from {where} and copy it into cache/ (REPRODUCIBILITY.md, section 4).\n"
+                f"  Reviewers: download it from {where} and copy it into cache/ (REPRODUCIBILITY.md, section 5).\n"
                 f"  Authors: read it from a node with  python run.py fetch --start {start} --blocks {blocks}")
     if not expected:
         print(f"note: no SHA-256 is recorded for {path.name} in config.toml ([real] sha256); its integrity is not checked")
@@ -67,7 +71,7 @@ def check_segment(cache: Path, start: int, blocks: int, expected: str, doi: str 
     if digest != expected:
         return (f"{path.name} does not match the published segment:\n"
                 f"  expected SHA-256 {expected}\n  found            {digest}\n"
-                f"  Download it again from {where} (REPRODUCIBILITY.md, section 4).")
+                f"  Download it again from {where} (REPRODUCIBILITY.md, section 5).")
     print(f"real segment {path.name}: SHA-256 verified")
     return None
 
@@ -106,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="run.py", description="RingLens study runner")
     ap.add_argument("command", choices=["test", "smoke", "all", "report", "fetch", "chain", "locate", "explain", "info", "external", "stagenet", "documentary", "stagenet-extended", "documentary-summary", "stagenet-relational", "confirmatory-summary"])
     ap.add_argument("--profile", default=None,
-                    help="configuration profile in config.toml: real (the study, default), paper (base simulator) or smoke")
+                    help="configuration profile in config.toml (default: real; primary: confirmatory_g0 / confirmatory_g1)")
     ap.add_argument("--generator", choices=["g0", "g1"], default="g0")
     ap.add_argument("--seeds", type=int, default=None, help="override the number of replicates")
     ap.add_argument("--only", nargs="*", default=None,

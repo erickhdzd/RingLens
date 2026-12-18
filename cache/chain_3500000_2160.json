@@ -1,0 +1,15 @@
+{
+ "file": "chain_3500000_2160.npz",
+ "sha256": "44eb55b845e88e791d60a354d54598a6b68850b352644806e0f24f921a37c0f3",
+ "start": 3500000,
+ "blocks": 2160,
+ "end": 3502159,
+ "ring_size": 16,
+ "transactions": 81148,
+ "read": 81148,
+ "unreadable": 0,
+ "nodes": [
+  "own monerod node (http://127.0.0.1:18081)"
+ ],
+ "finished": "2026-12-14 21:34:39 CST"
+}

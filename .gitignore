@@ -39,3 +39,5 @@ results/errors.log
 # Operating systems
 .DS_Store
 Thumbs.db
+
+/results/external/stagenet_format.txt
