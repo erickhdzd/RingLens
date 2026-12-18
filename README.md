@@ -12,7 +12,7 @@ The study has two inseparable parts, and reproducing it means running both:
 | Part | Data | What it establishes |
 |---|---|---|
 | Controlled study | 15 pairs of independent simulated chains, simulator profile `real` | detection on economies the model never saw, ablations, placebo control, protocol eras, adaptive adversary, calibration, security tests |
-| Real-chain evaluation | five fixed segments of the Monero main chain: heights 3,400,000 to 3,402,159, 3,500,000 to 3,502,159, 3,600,000 to 3,602,159, 3,700,000 to 3,702,159, 3,824,520 to 3,826,679 (2,160 blocks, 85,253 transactions), published at [https://doi.org/10.5281/zenodo.25367250](https://doi.org/10.5281/zenodo.25367250) | the simulator matches the main chain on every feature the models use; the models are scored on real rings |
+| Real-chain evaluation | Five fixed segments of the Monero main chain: heights 3,400,000 to 3,402,159, 3,500,000 to 3,502,159, 3,600,000 to 3,602,159, 3,700,000 to 3,702,159, 3,824,520 to 3,826,679 (2,160 blocks, 85,253 transactions), published at [https://doi.org/10.5281/zenodo.25367250](https://doi.org/10.5281/zenodo.25367250) | the simulator matches the main chain on every feature the models use; the models are scored on real rings |
 
 The simulator profile `real` was fitted to that segment: five years of older outputs as decoy
 candidates, the main chain's share of 1-, 2- and 3+-input transactions, and the exclusion of the three
