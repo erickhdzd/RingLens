@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Local data
+cache/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.pkl
+*.pickle
+
+# Private results
+results/chain_scores.csv
+results/errors.log
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Archives and editorial documents
+*.zip
+*.7z
+*.docx
+
+# Operating systems
+.DS_Store
+Thumbs.db

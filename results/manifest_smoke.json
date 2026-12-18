@@ -1,0 +1,113 @@
+{
+ "profile": "smoke",
+ "config": {
+  "sim": {
+   "days": 6.0,
+   "scale": 0.2,
+   "delta": 1.0,
+   "ring_size": 16,
+   "n_neg": 16
+  },
+  "train": {
+   "epochs": 30,
+   "lr": 0.003,
+   "weight_decay": 0.0001,
+   "eval_every": 5,
+   "patience": 3,
+   "spend_rings": 4000,
+   "adapt_epochs": 10,
+   "device": "auto",
+   "deterministic": true
+  },
+  "model": {
+   "d": 64,
+   "d_edge": 16,
+   "d_msg": 32,
+   "gnn_layers": 2,
+   "tf_layers": 2,
+   "tf_heads": 4,
+   "window": 128,
+   "dropout": 0.1,
+   "checkpoint": true
+  },
+  "experiments": {
+   "seeds": 2,
+   "baselines": [
+    "rule",
+    "lr",
+    "hgb_noring",
+    "hgb",
+    "art_rf"
+   ],
+   "variants": [
+    "mlp",
+    "transformer_only",
+    "gnn_uniform",
+    "graph_only",
+    "ringlens",
+    "ringlens_full",
+    "ringlens_nospend",
+    "ringlens_nosink",
+    "ringlens_age",
+    "ringlens_retro"
+   ],
+   "stress": [
+    "hgb",
+    "gnn_uniform",
+    "ringlens"
+   ],
+   "eras": [
+    0,
+    16
+   ],
+   "deltas": [
+    0.0
+   ],
+   "adversary": [
+    2
+   ],
+   "prevalence": [
+    2.0
+   ],
+   "label_noise": [
+    0.3
+   ],
+   "known_spends": [
+    0.2
+   ],
+   "confirmations": [
+    0,
+    30
+   ],
+   "run": [
+    "main",
+    "era",
+    "delta",
+    "adversary",
+    "shift",
+    "novel",
+    "security",
+    "dynamic"
+   ]
+  },
+  "real": {
+   "sim_seeds": 2,
+   "models": [
+    "hgb",
+    "graph_only",
+    "ringlens",
+    "ringlens_retro"
+   ],
+   "bootstrap": 300
+  },
+  "profile": "smoke"
+ },
+ "python": "3.15.2",
+ "platform": "Linux-7.3.6+deb14-amd64-x86_64-with-glibc2.43",
+ "numpy": "2.5.5",
+ "torch": "2.15.0+cu132",
+ "device": "cuda",
+ "rows": 312,
+ "minutes": 0.7162829677263896,
+ "finished": "2026-11-26 14:39:25"
+}

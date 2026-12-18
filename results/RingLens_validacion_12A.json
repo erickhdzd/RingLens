@@ -1,0 +1,236 @@
+{
+  "audit": {
+    "chain_3400000_2160": {
+      "tx": 81813,
+      "rings": 188141,
+      "blocks": 2160,
+      "occupied_blocks": 2069,
+      "duplicate_tx": 0,
+      "duplicate_key_images": 0,
+      "duplicate_members": 0,
+      "invalid_member": 0,
+      "future_or_same": 0,
+      "under_lock": 0,
+      "known_spends": 0,
+      "ring_count_mismatch": 0
+    },
+    "chain_3500000_2160": {
+      "tx": 81148,
+      "rings": 190059,
+      "blocks": 2160,
+      "occupied_blocks": 1931,
+      "duplicate_tx": 0,
+      "duplicate_key_images": 0,
+      "duplicate_members": 0,
+      "invalid_member": 0,
+      "future_or_same": 0,
+      "under_lock": 0,
+      "known_spends": 0,
+      "ring_count_mismatch": 0
+    },
+    "chain_3600000_2160": {
+      "tx": 75912,
+      "rings": 163770,
+      "blocks": 2160,
+      "occupied_blocks": 2070,
+      "duplicate_tx": 0,
+      "duplicate_key_images": 0,
+      "duplicate_members": 0,
+      "invalid_member": 0,
+      "future_or_same": 0,
+      "under_lock": 0,
+      "known_spends": 0,
+      "ring_count_mismatch": 0
+    },
+    "chain_3700000_2160": {
+      "tx": 74288,
+      "rings": 162314,
+      "blocks": 2160,
+      "occupied_blocks": 2045,
+      "duplicate_tx": 0,
+      "duplicate_key_images": 0,
+      "duplicate_members": 0,
+      "invalid_member": 0,
+      "future_or_same": 0,
+      "under_lock": 0,
+      "known_spends": 0,
+      "ring_count_mismatch": 0
+    },
+    "chain_3824520_2160": {
+      "tx": 85253,
+      "rings": 179513,
+      "blocks": 2160,
+      "occupied_blocks": 2071,
+      "duplicate_tx": 0,
+      "duplicate_key_images": 0,
+      "duplicate_members": 0,
+      "invalid_member": 0,
+      "future_or_same": 0,
+      "under_lock": 0,
+      "known_spends": 0,
+      "ring_count_mismatch": 0
+    }
+  },
+  "real_comparisons": {
+    "chain_3400000_2160": {
+      "candidate_reuse": {
+        "psi": 0.0002884619801250987,
+        "ks": 0.008261272680588072,
+        "q99": 12.0
+      },
+      "unique_indegree": {
+        "psi": 0.019266876898028598,
+        "ks": 0.04137342939918265,
+        "q99": 130.0
+      },
+      "unique_outdegree": {
+        "psi": 0.03179813595679606,
+        "ks": 0.07174470541575118,
+        "q99": 72.0
+      },
+      "external_fraction": {
+        "psi": 0.012200269088496375,
+        "ks": 0.049134665903282915,
+        "q99": 1.0
+      },
+      "two_hop_paths": {
+        "psi": 0.006156151175025668,
+        "ks": 0.02809196039581896,
+        "q99": 2451.0
+      },
+      "candidate_multiplicity": {
+        "psi": 0.0018349606555725974,
+        "ks": 0.006531192135463604,
+        "q99": 1.0668847583643135
+      }
+    },
+    "chain_3500000_2160": {
+      "candidate_reuse": {
+        "psi": 0.002900778091191117,
+        "ks": 0.019639705164372634,
+        "q99": 13.0
+      },
+      "unique_indegree": {
+        "psi": 0.01971999722244195,
+        "ks": 0.06207811214873982,
+        "q99": 163.0
+      },
+      "unique_outdegree": {
+        "psi": 0.09109933611720764,
+        "ks": 0.12955774705466672,
+        "q99": 102.0
+      },
+      "external_fraction": {
+        "psi": 0.006412306488585094,
+        "ks": 0.031200691684129533,
+        "q99": 1.0
+      },
+      "two_hop_paths": {
+        "psi": 0.0880454744871142,
+        "ks": 0.13166210273355383,
+        "q99": 3549.529999999999
+      },
+      "candidate_multiplicity": {
+        "psi": 0.000542933406277283,
+        "ks": 0.007642202654606911,
+        "q99": 1.0384615384615385
+      }
+    },
+    "chain_3600000_2160": {
+      "candidate_reuse": {
+        "psi": 0.0007631917860328035,
+        "ks": 0.012850796234825435,
+        "q99": 12.0
+      },
+      "unique_indegree": {
+        "psi": 0.00274582632724282,
+        "ks": 0.013501740581177146,
+        "q99": 124.0
+      },
+      "unique_outdegree": {
+        "psi": 0.006960614258578501,
+        "ks": 0.02313625532168262,
+        "q99": 78.0
+      },
+      "external_fraction": {
+        "psi": 0.005384209396828899,
+        "ks": 0.02591612791423148,
+        "q99": 1.0
+      },
+      "two_hop_paths": {
+        "psi": 0.0022281922515604412,
+        "ks": 0.011999585298866355,
+        "q99": 2274.8899999999994
+      },
+      "candidate_multiplicity": {
+        "psi": 0.00013519114419715096,
+        "ks": 0.003051922749156555,
+        "q99": 1.0473213269503692
+      }
+    },
+    "chain_3700000_2160": {
+      "candidate_reuse": {
+        "psi": 0.0015749910180303237,
+        "ks": 0.012469494456514463,
+        "q99": 12.0
+      },
+      "unique_indegree": {
+        "psi": 0.01130468762815673,
+        "ks": 0.048030219678146024,
+        "q99": 125.0
+      },
+      "unique_outdegree": {
+        "psi": 0.03443340389097847,
+        "ks": 0.07540839932823729,
+        "q99": 98.0
+      },
+      "external_fraction": {
+        "psi": 0.005472790790533185,
+        "ks": 0.0250078462408575,
+        "q99": 1.0
+      },
+      "two_hop_paths": {
+        "psi": 0.04638608427236787,
+        "ks": 0.0990823511493184,
+        "q99": 2650.2600000000093
+      },
+      "candidate_multiplicity": {
+        "psi": 0.000995302046126737,
+        "ks": 0.00885161519179567,
+        "q99": 1.0555555555555556
+      }
+    },
+    "chain_3824520_2160": {
+      "candidate_reuse": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 11.0
+      },
+      "unique_indegree": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 114.0
+      },
+      "unique_outdegree": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 79.0
+      },
+      "external_fraction": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 1.0
+      },
+      "two_hop_paths": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 2061.439999999988
+      },
+      "candidate_multiplicity": {
+        "psi": 0.0,
+        "ks": 0.0,
+        "q99": 1.0344827586206897
+      }
+    }
+  }
+}

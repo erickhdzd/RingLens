@@ -1,0 +1,288 @@
+{
+  "sha256": "d690aae3ea0934d47f918ff090dc21e8d5d7d8ac7b2fa3e826d1aa44851b8faa",
+  "counts": {
+    "rings": 248723,
+    "unverified_label": 77735,
+    "verified_label": 170986,
+    "missing_label": 2
+  },
+  "exploratory": true,
+  "full_ringlens": false,
+  "aml_validation": false,
+  "decoy_reference": "G1 seed 1700, not a Stagenet decoy oracle",
+  "selection": {
+    "train": {
+      "True": {
+        "rings": 96121,
+        "median_age_quantiles": [
+          151.0,
+          750.0,
+          2809.0
+        ]
+      },
+      "False": {
+        "rings": 44965,
+        "median_age_quantiles": [
+          153.0,
+          844.0,
+          3520.0
+        ]
+      }
+    },
+    "validation": {
+      "True": {
+        "rings": 33390,
+        "median_age_quantiles": [
+          65.0,
+          643.0,
+          2246.100000000002
+        ]
+      },
+      "False": {
+        "rings": 14091,
+        "median_age_quantiles": [
+          141.0,
+          887.0,
+          2819.0
+        ]
+      }
+    },
+    "test": {
+      "True": {
+        "rings": 41475,
+        "median_age_quantiles": [
+          182.0,
+          615.0,
+          2218.5999999999985
+        ]
+      },
+      "False": {
+        "rings": 18681,
+        "median_age_quantiles": [
+          221.0,
+          802.0,
+          3198.0
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "age_position": {
+      "top1": 0.10890898131404461,
+      "top3": 0.3280530440024111,
+      "mrr": 0.3065202346377753,
+      "nll": 2.4084529666252488,
+      "brier": 0.9076961811582573,
+      "ece": 0.0068813840005935425
+    },
+    "target_em": {
+      "top1": 0.05370906168374522,
+      "top3": 0.2216005625879043,
+      "mrr": 0.2363271665223831,
+      "nll": 2.991751620379977,
+      "brier": 0.9969156219787814,
+      "ece": 0.2033070676527918
+    },
+    "target_neural": {
+      "top1": 0.06914205344585092,
+      "top3": 0.2563391601366285,
+      "mrr": 0.26271356595316814,
+      "nll": 2.6746985655932565,
+      "brier": 0.9654511261187858,
+      "ece": 0.16979883220945707
+    },
+    "neural_causal": {
+      "top1": 0.07117138838657826,
+      "top3": 0.2594695599758891,
+      "mrr": 0.26408977486916,
+      "nll": 2.7789102282509965,
+      "brier": 0.9884342002846233,
+      "ece": 0.20425656620672666
+    },
+    "neural_retrospective": {
+      "top1": 0.07404058669881454,
+      "top3": 0.26109302792847094,
+      "mrr": 0.26701737646855184,
+      "nll": 2.660740430992709,
+      "brier": 0.9623286987118477,
+      "ece": 0.16347121183409652
+    }
+  },
+  "bootstrap_sensitivity": {
+    "age_position": {
+      "360": {
+        "difference": 0.010557693826877818,
+        "cluster_width_blocks": 360,
+        "clusters": 27,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          -0.0036450642130691144,
+          0.025905650341418365
+        ]
+      },
+      "720": {
+        "difference": 0.010557693826877818,
+        "cluster_width_blocks": 720,
+        "clusters": 14,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          -0.010038091134351954,
+          0.03189184396412607
+        ]
+      },
+      "1440": {
+        "difference": 0.010557693826877818,
+        "cluster_width_blocks": 1440,
+        "clusters": 8,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          -0.01586763334825442,
+          0.040873569430145085
+        ]
+      }
+    },
+    "target_em": {
+      "360": {
+        "difference": 0.5938563475816062,
+        "cluster_width_blocks": 360,
+        "clusters": 27,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.5511106396457615,
+          0.63225351408434
+        ]
+      },
+      "720": {
+        "difference": 0.5938563475816062,
+        "cluster_width_blocks": 720,
+        "clusters": 14,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.5456758825935027,
+          0.6396321494759127
+        ]
+      },
+      "1440": {
+        "difference": 0.5938563475816062,
+        "cluster_width_blocks": 1440,
+        "clusters": 8,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.5339893906338437,
+          0.6450727510050139
+        ]
+      }
+    },
+    "target_neural": {
+      "360": {
+        "difference": 0.27680329279488625,
+        "cluster_width_blocks": 360,
+        "clusters": 27,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.24382746060253283,
+          0.31085505132315217
+        ]
+      },
+      "720": {
+        "difference": 0.27680329279488625,
+        "cluster_width_blocks": 720,
+        "clusters": 14,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.24265336164120876,
+          0.3198744098095963
+        ]
+      },
+      "1440": {
+        "difference": 0.27680329279488625,
+        "cluster_width_blocks": 1440,
+        "clusters": 8,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.24740002676909298,
+          0.310307283419509
+        ]
+      }
+    },
+    "neural_causal": {
+      "360": {
+        "difference": 0.38101495545262587,
+        "cluster_width_blocks": 360,
+        "clusters": 27,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.3438429665537731,
+          0.4208963617876379
+        ]
+      },
+      "720": {
+        "difference": 0.38101495545262587,
+        "cluster_width_blocks": 720,
+        "clusters": 14,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.343961259115837,
+          0.42970390084872795
+        ]
+      },
+      "1440": {
+        "difference": 0.38101495545262587,
+        "cluster_width_blocks": 1440,
+        "clusters": 8,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.35185171645491103,
+          0.418215850959998
+        ]
+      }
+    },
+    "neural_retrospective": {
+      "360": {
+        "difference": 0.26284515819433846,
+        "cluster_width_blocks": 360,
+        "clusters": 27,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.22994785773688503,
+          0.2977758311202245
+        ]
+      },
+      "720": {
+        "difference": 0.26284515819433846,
+        "cluster_width_blocks": 720,
+        "clusters": 14,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.22900396008781046,
+          0.30586241885780524
+        ]
+      },
+      "1440": {
+        "difference": 0.26284515819433846,
+        "cluster_width_blocks": 1440,
+        "clusters": 8,
+        "bootstrap_replicates": 2000,
+        "seed": 42,
+        "ci95": [
+          0.23372875219009995,
+          0.2962407008052413
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "file": "cache/external/stagenet/extracted/dataset.csv",
+  "bytes": 1409065557,
+  "rows": 184980,
+  "columns": 1,
+  "duplicate_columns": 0,
+  "malformed_rows": 184980,
+  "column_names": [
+    "HEADERS"
+  ]
+}

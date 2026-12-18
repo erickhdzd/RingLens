@@ -1,0 +1,28 @@
+{
+  "source_sha256": "7a63241798bd55d13d4a1b8a03905fea284f1ef09278695675bf0e0a94c2c7e7",
+  "listed": 19,
+  "located": 19,
+  "by_evidence": {
+    "documented_exchange": {
+      "listed": 16,
+      "located": 16
+    },
+    "inferred_consolidation": {
+      "listed": 3,
+      "located": 3
+    }
+  },
+  "source_directions": {
+    "exchange_payout_records": 8,
+    "exchange_deposit_records": 8,
+    "source_sha256": {
+      "wannashift.json": "abaa29b763104c4463aff871c14ad3a241b87b886f3edc8de37f71d47906fbb2",
+      "xmr_to_bch_transactions_normalized.json": "89d004abdf83aa75897afa63951c39df530f9ca65ab134ad6d1c50ae53e038ce"
+    }
+  },
+  "independent_incidents": 1,
+  "attribution_verified": false,
+  "negative_labels_available": false,
+  "aml_metrics_estimable": false,
+  "interpretation": "Documentary corroboration of existence only; no model scores or AML ground truth."
+}

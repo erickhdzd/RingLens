@@ -1,0 +1,30 @@
+{
+  "file": "cache/external/stagenet/extracted/dataset.json",
+  "sha256": "d690aae3ea0934d47f918ff090dc21e8d5d7d8ac7b2fa3e826d1aa44851b8faa",
+  "bytes": 1450702315,
+  "counts": {
+    "transactions": 184980,
+    "rings": 248723,
+    "valid_label_structure": 248721,
+    "missing_label": 2
+  },
+  "ring_sizes": {
+    "11": 248723
+  },
+  "label_positions": {
+    "5/11": 25625,
+    "7/11": 20875,
+    "9/11": 18248,
+    "6/11": 23105,
+    "2/11": 28453,
+    "4/11": 27798,
+    "11/11": 14750,
+    "3/11": 28935,
+    "1/11": 24665,
+    "10/11": 16732,
+    "8/11": 19535
+  },
+  "networks": {
+    "stagenet": 184980
+  }
+}

@@ -1,0 +1,14 @@
+[project]
+name = "ringlens"
+version = "1.0.0"
+description = "Calibrated risk scoring of Monero transactions over a latent spend graph"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.3", "scipy>=1.16", "scikit-learn>=1.7", "matplotlib>=3.10", "torch>=2.6", "ijson==3.6.0", "threadpoolctl>=3.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]

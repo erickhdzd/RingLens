@@ -1,0 +1,97 @@
+# RingLens - the single canonical configuration.
+# Run with:  python run.py all                      (the study: profile real, GPU recommended)
+#            python run.py smoke                    (minutes, CPU is enough)
+# Every path used by the project is relative to the project root.
+
+[sim]
+days = 36.0            # length of every simulated chain
+scale = 0.65           # population / volume multiplier (about 90k scored transactions per chain)
+delta = 1.0            # behavioral gap between illicit actors and their licit lookalikes (0 = placebo)
+ring_size = 16         # ring members per input (0 = no rings, as after full-chain membership proofs)
+n_neg = 16             # synthetic decoys per ring for the label-free objective
+
+[train]
+epochs = 240
+lr = 0.003
+weight_decay = 0.0001
+eval_every = 5
+patience = 8           # validation checks without improvement before stopping
+spend_rings = 40000    # rings sampled per step for the spend objective
+adapt_epochs = 60      # label-free steps that adapt the ring posterior to a real chain segment (0 = off)
+device = "auto"        # auto | cpu | cuda | mps
+deterministic = true   # ask PyTorch for deterministic kernels (it warns once where none exists)
+
+[model]                # overrides of ringlens.model.ModelConfig
+d = 64
+d_edge = 16
+d_msg = 32
+gnn_layers = 2
+tf_layers = 2
+tf_heads = 4
+window = 128
+dropout = 0.1
+checkpoint = true      # recompute activations in the backward pass: much less GPU memory, same results
+
+[experiments]
+seeds = 15             # independent replicates; each has its own training chain and its own test chain
+baselines = ["rule", "lr", "hgb_noring", "hgb", "art_rf"]
+variants = ["mlp", "transformer_only", "gnn_uniform", "graph_only", "ringlens", "ringlens_full",
+            "ringlens_nospend", "ringlens_nosink", "ringlens_age", "ringlens_retro"]
+stress = ["hgb", "gnn_uniform", "ringlens"]       # models carried through the stress experiments
+eras = [0, 11, 16]
+deltas = [0.0, 0.33, 0.67, 1.33]
+adversary = [1, 2, 3]
+prevalence = [0.5, 2.0]
+label_noise = [0.1, 0.3]
+known_spends = [0.05, 0.2, 0.5]
+confirmations = [0, 10, 30, 100]
+run = ["main", "era", "delta", "adversary", "shift", "novel", "security", "dynamic"]
+
+[real]                 # the real Monero chain: python run.py all (profile real) and python run.py chain
+start = 3824520        # the reference segment of the study: heights 3,824,520 to 3,826,679
+blocks = 2160          # about three days, 85,253 transactions
+sha256 = "3c30c7db61c53b3edaa18ca63fae6ad5d65b015d66046803d256c651a5369b96"   # SHA-256 of cache/chain_3824520_2160.npz
+doi = "10.5281/zenodo.25211820"   # where the segment is published
+sim_seeds = 5          # models are trained on this many independent simulated chains; their scores are averaged
+models = ["hgb", "graph_only", "ringlens", "ringlens_retro"]
+bootstrap = 2000       # resamples for the confidence intervals on the real ground truth
+
+[profiles.smoke]
+sim = { days = 6.0, scale = 0.2 }
+train = { epochs = 30, eval_every = 5, patience = 3, spend_rings = 4000, adapt_epochs = 10 }
+real = { sim_seeds = 2, bootstrap = 300 }
+experiments = { seeds = 2, eras = [0, 16], deltas = [0.0], adversary = [2], prevalence = [2.0], label_noise = [0.3], known_spends = [0.2], confirmations = [0, 30] }
+
+[profiles.paper]
+experiments = { seeds = 15 }
+
+[profiles.real]        # the study: the simulator fitted to the reference segment of the real chain
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true }
+real = { required = true }
+# history_days: five years of older outputs as decoy candidates, as on the main chain
+# merge_pair:   most ordinary merges add one input, which matches the real shares of 1-, 2- and 3+-input txs
+# volume_norm:  activity features measured against the chain's own recent volume (data.build)
+# drop_activity: the models do not see those three features (log_block_txs, burst_30, burst_720): a
+#                scaled-down economy does not reproduce the volume and mix of the main chain, so they do
+#                not transfer; table C1 still reports them
+# required:     python run.py all checks the reference segment before it starts and ends with its evaluation
+
+[profiles.confirmatory]
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true }
+experiments = { seeds = 20, seed_offset = 100, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_age", "graph_nosink", "graph_attention", "graph_independent", "graph_frozen", "graph_map", "graph_truth", "graph_permuted", "graph_retro", "graph_oracle", "transformer_only"] }
+
+[profiles.confirmatory_pilot_g0]
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true, warmup_days = 0.0, strict_sampling = false }
+experiments = { seeds = 1, seed_offset = 900, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_frozen", "graph_map", "graph_truth", "graph_attention", "graph_permuted"] }
+
+[profiles.confirmatory_pilot_g1]
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true, warmup_days = 7.0, strict_sampling = true }
+experiments = { seeds = 1, seed_offset = 900, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_frozen", "graph_map", "graph_truth", "graph_attention", "graph_permuted"] }
+
+[profiles.confirmatory_g0]
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true, warmup_days = 0.0, strict_sampling = false }
+experiments = { seeds = 20, seed_offset = 1000, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_frozen", "graph_map", "graph_truth", "graph_attention", "graph_permuted"] }
+
+[profiles.confirmatory_g1]
+sim = { history_days = 1825.0, merge_pair = 0.7, volume_norm = true, drop_activity = true, warmup_days = 7.0, strict_sampling = true }
+experiments = { seeds = 20, seed_offset = 1000, run = ["main"], baselines = ["hgb"], variants = ["gnn_uniform", "graph_uniform_consistency", "graph_only", "graph_frozen", "graph_map", "graph_truth", "graph_attention", "graph_permuted"] }

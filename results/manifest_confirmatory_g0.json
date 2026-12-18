@@ -1,0 +1,123 @@
+{
+ "profile": "confirmatory_g0",
+ "config": {
+  "sim": {
+   "days": 36.0,
+   "scale": 0.65,
+   "delta": 1.0,
+   "ring_size": 16,
+   "n_neg": 16,
+   "history_days": 1825.0,
+   "merge_pair": 0.7,
+   "volume_norm": true,
+   "drop_activity": true,
+   "warmup_days": 0.0,
+   "strict_sampling": false
+  },
+  "train": {
+   "epochs": 240,
+   "lr": 0.003,
+   "weight_decay": 0.0001,
+   "eval_every": 5,
+   "patience": 8,
+   "spend_rings": 40000,
+   "adapt_epochs": 60,
+   "device": "auto",
+   "deterministic": true
+  },
+  "model": {
+   "d": 64,
+   "d_edge": 16,
+   "d_msg": 32,
+   "gnn_layers": 2,
+   "tf_layers": 2,
+   "tf_heads": 4,
+   "window": 128,
+   "dropout": 0.1,
+   "checkpoint": true
+  },
+  "experiments": {
+   "seeds": 20,
+   "baselines": [
+    "hgb"
+   ],
+   "variants": [
+    "gnn_uniform",
+    "graph_uniform_consistency",
+    "graph_only",
+    "graph_frozen",
+    "graph_map",
+    "graph_truth",
+    "graph_attention",
+    "graph_permuted"
+   ],
+   "stress": [
+    "hgb",
+    "gnn_uniform",
+    "ringlens"
+   ],
+   "eras": [
+    0,
+    11,
+    16
+   ],
+   "deltas": [
+    0.0,
+    0.33,
+    0.67,
+    1.33
+   ],
+   "adversary": [
+    1,
+    2,
+    3
+   ],
+   "prevalence": [
+    0.5,
+    2.0
+   ],
+   "label_noise": [
+    0.1,
+    0.3
+   ],
+   "known_spends": [
+    0.05,
+    0.2,
+    0.5
+   ],
+   "confirmations": [
+    0,
+    10,
+    30,
+    100
+   ],
+   "run": [
+    "main"
+   ],
+   "seed_offset": 1000
+  },
+  "real": {
+   "start": 3824520,
+   "blocks": 2160,
+   "sha256": "3c30c7db61c53b3edaa18ca63fae6ad5d65b015d66046803d256c651a5369b96",
+   "doi": "10.5281/zenodo.25211820",
+   "sim_seeds": 5,
+   "models": [
+    "hgb",
+    "graph_only",
+    "ringlens",
+    "ringlens_retro"
+   ],
+   "bootstrap": 2000
+  },
+  "profile": "confirmatory_g0"
+ },
+ "python": "3.15.2",
+ "platform": "Linux-7.3.9+deb14-amd64-x86_64-with-glibc2.43",
+ "numpy": "2.5.5",
+ "torch": "2.15.0+cu132",
+ "device": "cuda",
+ "rows": 800,
+ "minutes": 261.61971877415976,
+ "finished": "2026-12-17 04:00:42"
+}
