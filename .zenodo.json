@@ -1,0 +1,33 @@
+{
+  "title": "RingLens: Uncertainty-Weighted Transaction Graphs for Risk Ranking under Ring-Signature Privacy",
+  "description": "<p>RingLens is a research framework for uncertainty-weighted graph learning and transaction risk ranking under ring-signature privacy.</p><p>The confirmatory study comprises 40 independent train/test economy pairs across two related simulator configurations, nine methods, and eight planned paired statistical contrasts.</p><p>The software supports methodological research and does not establish real-world illicit transaction attribution or deanonymization.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Hernández Díaz, Erick Armando",
+      "affiliation": "Instituto Politécnico Nacional, Centro de Innovación y Desarrollo Tecnológico en Cómputo (CIDETEC), Mexico City, Mexico",
+      "orcid": "0000-0001-5651-6290"
+    }
+  ],
+  "keywords": [
+    "Monero",
+    "Blockchain",
+    "Ring signatures",
+    "Graph neural networks",
+    "Anti-money laundering",
+    "Uncertain transaction graphs",
+    "Deep learning",
+    "Reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25367250",
+      "relation": "requires",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use RingLens in your research, please cite this software."
+title: "RingLens: Uncertainty-Weighted Transaction Graphs for Risk Ranking under Ring-Signature Privacy"
+type: software
+authors:
+  - given-names: "Erick Armando"
+    family-names: "Hernández Díaz"
+    affiliation: "Instituto Politécnico Nacional, Centro de Innovación y Desarrollo Tecnológico en Cómputo (CIDETEC), Mexico City, Mexico"
+    orcid: "https://orcid.org/0000-0001-5651-6290"
+version: "1.0.0"
+repository-code: "https://github.com/erickhdzd/RingLens"
+url: "https://github.com/erickhdzd/RingLens"
+license: Apache-2.0
+abstract: >-
+  RingLens is a research framework for uncertainty-weighted
+  graph learning and transaction risk ranking under
+  ring-signature privacy. It provides simulation environments,
+  graph neural network models, statistical evaluation,
+  causal consistency diagnostics, external structural
+  validation, and reproducibility resources.
+keywords:
+  - Monero
+  - Blockchain
+  - Ring signatures
+  - Graph neural networks
+  - Anti-money laundering
+  - Uncertain transaction graphs
+  - Deep learning
+  - Reproducibility
